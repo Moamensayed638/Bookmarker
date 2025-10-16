@@ -26,18 +26,18 @@
                 </h2>
 
                 <div class=" site-name w-100 d-flex flex-column justify-content-center">
-                    <label for="BookmarkName" class="pb-2 fw-semibold"> 
+                    <label for="bookmarkName" class="pb-2 fw-semibold"> 
                         <i class="fa-solid fa-book-bookmark pe-2"></i>
                         Site Name
                     </label>
-                    <input type="text" id="BookmarkName" class="form-control" placeholder="Bookmark Name">
+                    <input oninput="validationName()" type="text" id="bookmarkName" class="form-control" placeholder="Bookmark Name">
                 </div>
                 <div class=" site-url w-100 d-flex flex-column justify-content-center">
-                    <label for="BookmarkURL" class="pb-2 fw-semibold"> 
+                    <label for="bookmarkUrl" class="pb-2 fw-semibold"> 
                         <i class="fa-solid fa-link pe-2"></i>
                         Site URL
                     </label>
-                    <input type="url" id="BookmarkURL" class="form-control" placeholder="Website URL">
+                    <input oninput="validationUrl()" type="url" id="bookmarkUrl" class="form-control" placeholder="Website URL">
                 </div>
                 <button onclick="addBook()" class=" px-5 py-2" id="submitBtn">Submit</button>
             </div>

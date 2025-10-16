@@ -1,5 +1,5 @@
-var BookmarkNameInput = document.getElementById("BookmarkName");
-var BookmarkURLInput = document.getElementById("BookmarkURL");
+var bookmarkNameInput = document.getElementById("bookmarkName");
+var bookmarkUrlInput = document.getElementById("bookmarkUrl");
 
 // array
 var bookList = [];
@@ -12,8 +12,8 @@ if (localStorage.getItem("productContainer") !== null) {
 // add
 function addBook() {
    var book = {
-    name: BookmarkNameInput.value.trim(),
-    url: BookmarkURLInput.value.trim(),
+    name: bookmarkNameInput.value.trim(),
+    url: bookmarkUrlInput.value.trim(),
     };
 
     //          التحقق من صحة البيانات
@@ -30,8 +30,8 @@ function addBook() {
 
 // clear
 function clearForm() {
-    BookmarkNameInput.value = "";
-    BookmarkURLInput.value = "";
+    bookmarkNameInput.value = "";
+    bookmarkUrlInput.value = "";
     }
 
 // عرض البيانات
@@ -96,4 +96,41 @@ function showRulesPopup() {
     confirmButtonText: "Got it!",
     confirmButtonColor: "#3085d6",
   });
+}
+
+
+
+
+function validationName()
+{
+    var text = bookmarkNameInput.value ;
+    var regex = /^[A-Za-z ]{3,}$/
+    if(regex.test(text) )
+    {
+        bookmarkNameInput.classList.add('is-valid')
+        bookmarkNameInput.classList.remove('is-invalid')
+    }
+    else
+    {
+        bookmarkNameInput.classList.add('is-invalid')
+        bookmarkNameInput.classList.remove('is-valid')
+    }
+
+}
+
+function validationUrl()
+{
+    var text = bookmarkUrlInput.value ;
+    var regex = /^(https?:\/\/)$/
+    if(regex.test(text) )
+    {
+        bookmarkUrlInput.classList.add('is-valid')
+        bookmarkUrlInput.classList.remove('is-invalid')
+    }
+    else
+    {
+        bookmarkUrlInput.classList.add('is-invalid')
+        bookmarkUrlInput.classList.remove('is-valid')
+    }
+
 }
