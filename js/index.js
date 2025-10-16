@@ -11,21 +11,22 @@ if (localStorage.getItem("productContainer") !== null) {
 
 // add
 function addBook() {
-   var book = {
+    if (validationName() == true && validationUrl() == true) {
+        var book = {
     name: bookmarkNameInput.value.trim(),
     url: bookmarkUrlInput.value.trim(),
     };
 
-    //          التحقق من صحة البيانات
-    if (!validateName(book.name) || !validateUrl(book.url)) {
-        showRulesPopup();
-        return;
-    }
 
     bookList.push(book);
     displayData();
     localStorage.setItem("productContainer", JSON.stringify(bookList));
     clearForm();
+    }
+    else
+    {
+        showRulesPopup();
+    }
 }
 
 // clear
@@ -66,20 +67,9 @@ function displayData() {
     localStorage.setItem("productContainer", JSON.stringify(bookList));
 }
 
-//  التحقق من الاسم
-function validateName(name) {
-    return name.length >= 3;
-}
 
-//  التحقق من الرابط
-function validateUrl(string) {
-    try {
-        const url = new URL(string);
-        return url.protocol === "http:" || url.protocol === "https:";
-    } catch (err) {
-        return false;
-    }
-}
+
+
 
 //  popup  SweetAlert2
 function showRulesPopup() {
@@ -101,6 +91,8 @@ function showRulesPopup() {
 
 
 
+
+//  التحقق من الاسم
 function validationName()
 {
     var text = bookmarkNameInput.value ;
@@ -109,28 +101,35 @@ function validationName()
     {
         bookmarkNameInput.classList.add('is-valid')
         bookmarkNameInput.classList.remove('is-invalid')
+        return true;
     }
     else
     {
         bookmarkNameInput.classList.add('is-invalid')
         bookmarkNameInput.classList.remove('is-valid')
+        return false;
     }
 
 }
 
+
+//  التحقق من الرابط
 function validationUrl()
 {
     var text = bookmarkUrlInput.value ;
-    var regex = /^(https?:\/\/)$/
+    var regex = /^(https?:\/\/).+/
+
     if(regex.test(text) )
     {
         bookmarkUrlInput.classList.add('is-valid')
         bookmarkUrlInput.classList.remove('is-invalid')
+        return true;
     }
     else
     {
         bookmarkUrlInput.classList.add('is-invalid')
         bookmarkUrlInput.classList.remove('is-valid')
+        return false;
     }
 
 }
